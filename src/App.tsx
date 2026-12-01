@@ -881,7 +881,7 @@ export default function App() {
         canonical = detailSeo.canonical;
         ogType = 'article';
         ogImage = detailSeo.ogImage;
-        breadcrumbs.push({ name: 'مجله و راهنمای خرید', url: `${origin}/guides` });
+        breadcrumbs.push({ name: 'مجله ورا', url: `${origin}/guides` });
         breadcrumbs.push({ name: guide.title, url: detailSeo.canonical });
         extraSchemas.push(detailSeo.articleSchema);
         if (guide.faqs.length > 0) extraSchemas.push(detailSeo.faqSchema);
@@ -890,7 +890,7 @@ export default function App() {
         title = indexSeo.title;
         description = indexSeo.description;
         canonical = indexSeo.canonical;
-        breadcrumbs.push({ name: 'مجله و راهنمای خرید', url: indexSeo.canonical });
+        breadcrumbs.push({ name: 'مجله ورا', url: indexSeo.canonical });
         extraSchemas.push(indexSeo.collectionSchema);
       }
     } else if (activeSection === 'order-detail') {

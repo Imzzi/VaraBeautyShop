@@ -90,7 +90,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
           className="inline-flex items-center gap-2 bg-vara-rose hover:bg-vara-rose-hover text-white px-5 py-2.5 rounded-full text-xs font-semibold transition-colors"
         >
           <ArrowRight className="w-4 h-4" />
-          <span>بازگشت به مجله و راهنمای خرید</span>
+          <span>بازگشت به مجله ورا</span>
         </a>
       </div>
     );
@@ -110,7 +110,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
             className="inline-flex items-center gap-1.5 text-vara-rose-ink hover:underline font-semibold"
           >
             <ArrowRight className="w-3.5 h-3.5" />
-            <span>مجله و راهنمای خرید</span>
+            <span>مجله ورا</span>
           </a>
           <span>/</span>
           <span className="text-vara-ink font-medium truncate">{activeGuide.title}</span>

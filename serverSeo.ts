@@ -410,7 +410,7 @@ export function registerSeoRoutes(app: Express) {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'صفحه اصلی', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'مجله و راهنمای خرید', item: indexSeo.canonical },
+            { '@type': 'ListItem', position: 2, name: 'مجله ورا', item: indexSeo.canonical },
           ],
         },
         indexSeo.collectionSchema,
@@ -460,7 +460,7 @@ export function registerSeoRoutes(app: Express) {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'صفحه اصلی', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'مجله و راهنمای خرید', item: `${origin}/guides` },
+            { '@type': 'ListItem', position: 2, name: 'مجله ورا', item: `${origin}/guides` },
             { '@type': 'ListItem', position: 3, name: guide.title, item: detailSeo.canonical },
           ],
         },

@@ -216,6 +216,13 @@ test('v1/v2 catalog upgrades safely with Bioderma price fix and imported skincar
   assert.equal(fixedOrig?.originalPrice, 0);
   assert.equal(fixedOrig?.variants?.[0]?.originalPrice, undefined);
 
+  const bodyWash = allProducts.find((p) => p.id === 'product-pori-1306');
+  assert.equal(bodyWash?.productType, 'hair-body');
+  assert.equal(bodyWash?.category, 'hair-body');
+  const brightWash = allProducts.find((p) => p.id === 'product-pori-1112');
+  assert.equal(brightWash?.productType, 'hair-body');
+  assert.equal(brightWash?.category, 'hair-body');
+
   const brands = (await SettingsDb.get('brands')) as Array<{ id: string }>;
   assert.ok(brands.some((b) => b.id === 'Bioderma'));
   assert.ok(brands.some((b) => b.id === 'Caudalie'));

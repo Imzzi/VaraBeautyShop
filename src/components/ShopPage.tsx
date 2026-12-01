@@ -213,21 +213,21 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   ];
 
   // 4. ترکیبات و مواد مؤثره (Ingredients & Actives)
-  const ingredientsList: { id: string; labelFa: string; searchTag: string }[] = [
-    { id: 'all', labelFa: 'همه ترکیبات', searchTag: '' },
-    { id: 'hyaluronic-acid', labelFa: 'هیالورونیک اسید', searchTag: 'hyaluronic' },
-    { id: 'niacinamide', labelFa: 'نیاسینامید و زینک', searchTag: 'niacinamide' },
-    { id: 'argan', labelFa: 'روغن آرگان مراکشی', searchTag: 'argan' },
-    { id: 'snail-mucin', labelFa: 'موسین حلزون کره‌ای', searchTag: 'snail' },
-    { id: 'panthenol', labelFa: 'پانتنول و مادکاسوساید (سنتلا)', searchTag: 'panthenol' },
-    { id: 'ginseng', labelFa: 'جینسینگ و عصاره برنج', searchTag: 'ginseng' },
-    { id: 'cactus', labelFa: 'شیره کاکتوس صحرا', searchTag: 'cactus' },
-    { id: 'caffeine', labelFa: 'کافئین و پپتیدها', searchTag: 'caffeine' },
-    { id: 'zinc-oxide', labelFa: 'زینک اکساید و چای سفید', searchTag: 'zinc' },
-    { id: 'lavender', labelFa: 'اسطوخودوس و بابونه', searchTag: 'lavender' },
-    { id: 'lactic-acid', labelFa: 'اسید لاکتیک و AHA', searchTag: 'lactic' },
-    { id: 'rose', labelFa: 'عصاره گل رز و موم عسل', searchTag: 'rose' },
-    { id: 'jade-stone', labelFa: 'سنگ جید و یشم اصل', searchTag: 'jade' },
+  const ingredientsList: { id: string; labelFa: string; searchTerms: string[] }[] = [
+    { id: 'all', labelFa: 'همه ترکیبات', searchTerms: [] },
+    { id: 'hyaluronic-acid', labelFa: 'هیالورونیک اسید', searchTerms: ['hyaluronic', 'هیالورونیک'] },
+    { id: 'niacinamide', labelFa: 'نیاسینامید و زینک', searchTerms: ['niacinamide', 'نیاسینامید', 'zinc', 'زینک'] },
+    { id: 'salicylic-acid', labelFa: 'سالیسیلیک اسید (BHA)', searchTerms: ['salicylic', 'سالیسیلیک', 'bha'] },
+    { id: 'retinol', labelFa: 'رتینول و رتینال', searchTerms: ['retinol', 'retinal', 'رتینول', 'رتینال'] },
+    { id: 'vitamin-c', labelFa: 'ویتامین C', searchTerms: ['vitamin c', 'ویتامین c', 'ویتامین سی', 'اسکوربیک', 'ascorbic'] },
+    { id: 'ceramide', labelFa: 'سرامید', searchTerms: ['ceramide', 'سرامید'] },
+    { id: 'centella', labelFa: 'سنتلا و سیکا (Centella)', searchTerms: ['centella', 'سنتلا', 'cica', 'سیکا', 'مادکاسوساید', 'madecassoside'] },
+    { id: 'panthenol', labelFa: 'پانتنول (B5)', searchTerms: ['panthenol', 'پانتنول'] },
+    { id: 'peptides', labelFa: 'پپتیدها، کلاژن و PDRN', searchTerms: ['peptide', 'پپتید', 'collagen', 'کلاژن', 'pdrn'] },
+    { id: 'aha', labelFa: 'AHA، گلیکولیک و لاکتیک', searchTerms: ['aha', 'glycolic', 'گلیکولیک', 'lactic', 'لاکتیک'] },
+    { id: 'snail-mucin', labelFa: 'موسین حلزون', searchTerms: ['snail', 'حلزون'] },
+    { id: 'caffeine', labelFa: 'کافئین', searchTerms: ['caffeine', 'کافئین'] },
+    { id: 'azelaic-tranexamic', labelFa: 'آزلائیک و ترانگزامیک اسید', searchTerms: ['azelaic', 'آزلائیک', 'tranexamic', 'ترانگزامیک'] },
   ];
 
   // 5. روتین‌ها (Routines & Rituals)
@@ -341,7 +341,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             if (selectedProductType === 'hair-body' && p.category !== 'hair-body') return false;
             if (selectedProductType === 'makeup' && p.category !== 'makeup') return false;
             if (selectedProductType === 'exfoliator' && !p.nameFa.includes('لایه')) return false;
-            if (selectedProductType === 'cleanser' && !p.nameFa.includes('شوینده') && !p.nameFa.includes('پاک‌کننده')) return false;
+            if (selectedProductType === 'cleanser' && (p.nameFa.includes('شوینده بدن') || p.nameFa.includes('بادی واش') || (!p.nameFa.includes('شوینده') && !p.nameFa.includes('پاک‌کننده')))) return false;
             if (selectedProductType === 'toner' && !p.nameFa.includes('تونر') && !p.nameFa.includes('اسنس')) return false;
             if (selectedProductType === 'moisturizer' && !p.nameFa.includes('کرم') && !p.nameFa.includes('بالم') && p.category !== 'hydration') return false;
             if (selectedProductType === 'eye-care' && !p.nameFa.includes('چشم')) return false;
@@ -353,15 +353,23 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
         // 4. Ingredient Filter (ترکیبات)
         if (selectedIngredient !== 'all') {
-          const ingTag = selectedIngredient.toLowerCase();
-          const hasTag = (p.ingredientTags || []).some(t => t.toLowerCase().includes(ingTag));
-          const hasKeyIng = (p.keyIngredients || []).some(
-            k => k.nameFa.toLowerCase().includes(ingTag) || 
-                 k.nameEn.toLowerCase().includes(ingTag) || 
-                 k.description.toLowerCase().includes(ingTag)
+          const ingEntry = ingredientsList.find((item) => item.id === selectedIngredient);
+          const terms = (ingEntry?.searchTerms?.length ? ingEntry.searchTerms : [selectedIngredient]).map((t) =>
+            t.toLowerCase()
           );
-          const hasInName = (p.nameFa + ' ' + p.nameEn + ' ' + p.descriptionFa).toLowerCase().includes(ingTag);
-          if (!hasTag && !hasKeyIng && !hasInName) return false;
+          const tagTexts = (p.ingredientTags || []).map((t) => t.toLowerCase());
+          const keyIngText = (p.keyIngredients || [])
+            .map((k) => `${k.nameFa || ''} ${k.nameEn || ''} ${k.description || ''}`.toLowerCase())
+            .join(' ');
+          const metaText = `${p.nameFa || ''} ${p.nameEn || ''} ${p.descriptionFa || ''}`.toLowerCase();
+
+          const matched = terms.some(
+            (term) =>
+              tagTexts.some((t) => t.includes(term)) ||
+              keyIngText.includes(term) ||
+              metaText.includes(term)
+          );
+          if (!matched) return false;
         }
 
         // 5. Routine Filter (روتین‌ها)

@@ -214,7 +214,7 @@ export const Footer: React.FC<FooterProps> = ({
                   }}
                   className="hover:text-vara-rose-ink transition-colors text-right cursor-pointer inline-block"
                 >
-                  مجله و راهنمای خرید
+                  مجله ورا
                 </a>
               </li>
               <li>

@@ -220,8 +220,8 @@ export const AdminCMS: React.FC<AdminCMSProps> = ({
   const [formInStock, setFormInStock] = useState(true);
   const [formIsBestSeller, setFormIsBestSeller] = useState(false);
   const [formIsNew, setFormIsNew] = useState(true);
-  const [formBadges, setFormBadges] = useState('۱۰۰٪ گیاهی, ارگانیک');
-  const [formKeyIngredientsFa, setFormKeyIngredientsFa] = useState('عصاره خالص گیاهی');
+  const [formBadges, setFormBadges] = useState('اورجینال، ضمانت اصالت کالا');
+  const [formKeyIngredientsFa, setFormKeyIngredientsFa] = useState('');
   const [formHowToUse, setFormHowToUse] = useState('صبح و شب، مقدار کافی از محصول را روی پوست تمیز صورت و گردن به آرامی ماساژ دهید تا جذب شود.');
   const [formRoutineStep, setFormRoutineStep] = useState('گام ۳: سرم و آمپول درمانی تخصصی (Serum / Ampoule)');
 
@@ -2437,7 +2437,7 @@ export const AdminCMS: React.FC<AdminCMSProps> = ({
                   type="text"
                   value={formBadges}
                   onChange={(e) => setFormBadges(e.target.value)}
-                  placeholder="مثال: ۱۰۰٪ گیاهی, بدون تست حیوانی, ضدحساسیت"
+                  placeholder="مثال: اورجینال، بدون عطر، فاقد پارابن، تست‌شده درماتولوژی"
                   className="w-full bg-vara-surface border border-vara-line rounded-full p-2.5 text-xs font-vazir focus:outline-none focus:border-vara-ink"
                 />
               </div>

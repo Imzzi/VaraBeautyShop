@@ -528,12 +528,13 @@ export function generateSalt(length = 16): string {
 // -------------------------------------------------------------
 let isInitialized = false;
 let initPromise: Promise<void> | null = null;
-const schemaVersion = '4';
+const schemaVersion = '5';
 const schemaVersionKey = '__vara_schema_version';
 const skincareImportKey = '__vara_pori_skincare_import_v1';
 const biodermaPriceFixKey = '__vara_bioderma_price_fix_v1';
 const makeupHairImportKey = '__vara_pori_makeup_hair_import_v1';
 const poriV2ImportKey = '__vara_pori_69brands_import_v1';
+const catalogHygieneFixKey = '__vara_catalog_hygiene_fix_v1';
 const schemaVersionQuery = { sql: 'SELECT value FROM settings WHERE key = ?', args: [schemaVersionKey] };
 
 async function mergeMissingBrands(tx: Transaction): Promise<void> {
@@ -813,6 +814,55 @@ export async function ensureDbInitialized(): Promise<void> {
             await tx.execute({
               sql: 'INSERT INTO settings (key, value, updatedAt) VALUES (?, ?, ?) ON CONFLICT(key) DO NOTHING',
               args: [poriV2ImportKey, '1', new Date().toISOString()],
+            });
+          }
+
+          const catalogHygieneFixed = await tx.execute({
+            sql: 'SELECT value FROM settings WHERE key = ?',
+            args: [catalogHygieneFixKey],
+          });
+          if (!catalogHygieneFixed.rows.length) {
+            for (const bodyWashId of ['product-pori-1306', 'product-pori-1112']) {
+              const row = await tx.execute({
+                sql: 'SELECT data FROM products WHERE id = ?',
+                args: [bodyWashId],
+              });
+              if (row.rows.length) {
+                try {
+                  const p = JSON.parse(String(row.rows[0].data)) as Product;
+                  if (p.productType !== 'hair-body' || p.category !== 'hair-body') {
+                    const updated: Product = { ...p, productType: 'hair-body', category: 'hair-body' };
+                    await tx.execute({
+                      sql: `UPDATE products SET nameFa = ?, nameEn = ?, brand = ?, price = ?, originalPrice = ?,
+                        stockCount = ?, inStock = ?, data = ?, updatedAt = ? WHERE id = ?`,
+                      args: [...productFields(updated), updated.id],
+                    });
+                  }
+                } catch {}
+              }
+            }
+
+            const sebiumRow = await tx.execute({
+              sql: 'SELECT data FROM products WHERE id = ?',
+              args: ['product-b6982a87-4859-48de-99d7-c921943dc712'],
+            });
+            if (sebiumRow.rows.length) {
+              try {
+                const p = JSON.parse(String(sebiumRow.rows[0].data)) as Product;
+                if (!Array.isArray(p.concerns) || p.concerns.length === 0) {
+                  const updated: Product = { ...p, concerns: ['acne-blemish', 'soothing'] };
+                  await tx.execute({
+                    sql: `UPDATE products SET nameFa = ?, nameEn = ?, brand = ?, price = ?, originalPrice = ?,
+                      stockCount = ?, inStock = ?, data = ?, updatedAt = ? WHERE id = ?`,
+                    args: [...productFields(updated), updated.id],
+                  });
+                }
+              } catch {}
+            }
+
+            await tx.execute({
+              sql: 'INSERT INTO settings (key, value, updatedAt) VALUES (?, ?, ?) ON CONFLICT(key) DO NOTHING',
+              args: [catalogHygieneFixKey, '1', new Date().toISOString()],
             });
           }
 

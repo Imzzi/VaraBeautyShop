@@ -1021,13 +1021,13 @@ export const Header: React.FC<HeaderProps> = ({
                   )}
                 </div>
 
-                {/* ۷. مجله و راهنمای خرید */}
+                {/* ۷. مجله ورا */}
                 <a
                   href="/guides"
                   onClick={(e) => onNavLinkClick(e, 'guides')}
                   className="w-full p-3 rounded-full border border-vara-line flex items-center justify-between font-semibold text-vara-ink bg-white hover:bg-vara-surface transition-colors cursor-pointer"
                 >
-                  <span>مجله و راهنمای خرید</span>
+                  <span>مجله ورا</span>
                   <ChevronLeft className="w-4 h-4 text-vara-rose-ink" />
                 </a>
 

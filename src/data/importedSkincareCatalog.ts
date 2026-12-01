@@ -579,8 +579,8 @@ export const IMPORTED_SKINCARE_PRODUCTS: Product[] = [
     "nameFa": "شوینده بدن ضدجوش مدیکوب مدل Red Acne Body Wash",
     "nameEn": "Medicube Red Acne Body Wash",
     "brand": "Medicube",
-    "productType": "cleanser",
-    "category": "acne-blemishes",
+    "productType": "hair-body",
+    "category": "hair-body",
     "skinTypes": [
       "oily",
       "combination",
@@ -1775,8 +1775,8 @@ export const IMPORTED_SKINCARE_PRODUCTS: Product[] = [
     "nameFa": "شوینده بدن روشن‌کننده کوجیک اسید و زردچوبه مدیکوب",
     "nameEn": "Medicube Kojic Acid Turmeric Brightening Body Wash",
     "brand": "Medicube",
-    "productType": "cleanser",
-    "category": "brightening",
+    "productType": "hair-body",
+    "category": "hair-body",
     "skinTypes": [
       "dry",
       "oily",
