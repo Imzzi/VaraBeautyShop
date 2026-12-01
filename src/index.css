@@ -228,7 +228,7 @@
 }
 .vara-hero-copy h1 {
   font-size: clamp(2.25rem, 4.4vw, 4.25rem);
-  font-weight: 750;
+  font-weight: 850;
   line-height: 1.25;
   text-wrap: balance;
 }
@@ -346,7 +346,7 @@ body:has(dialog[open]) { overflow: hidden; }
   border-radius: var(--vara-radius);
   background: var(--vara-canvas);
 }
-.vara-card-title { color: var(--vara-ink); font-weight: 700; font-size: .9375rem; line-height: 1.5; margin-block-end: .375rem; }
+.vara-card-title { color: var(--vara-ink); font-weight: 800; font-size: .9375rem; line-height: 1.5; margin-block-end: .375rem; }
 .vara-card-title a:hover { color: var(--vara-accent-text); }
 .vara-card button { min-block-size: 32px; }
 .vara-packshot { object-fit: contain; mix-blend-mode: multiply; }
@@ -359,7 +359,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (hover: hover) { .vara-hero-product:hover img.vara-packshot { transform: translateY(-.25rem); } }
 .vara-featured { padding-block: var(--vara-section-space); }
 .vara-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.vara-section-heading h2, .vara-shop-title { color: var(--vara-ink); font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.35; font-weight: 750; }
+.vara-section-heading h2, .vara-shop-title { color: var(--vara-ink); font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.35; font-weight: 850; }
 .vara-featured-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 1.25rem 1.5rem; }
 .vara-chip {
   display: inline-flex;
@@ -400,7 +400,7 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--vara-paper);
 }
 .vara-product-stage { aspect-ratio: 1.15; background: var(--vara-stage); border: 1px solid var(--vara-line); border-radius: var(--vara-radius-card); }
-.vara-product-title { color: var(--vara-ink); font-size: clamp(1.65rem, 3vw, 2.65rem); font-weight: 750; line-height: 1.35; }
+.vara-product-title { color: var(--vara-ink); font-size: clamp(1.65rem, 3vw, 2.65rem); font-weight: 850; line-height: 1.35; }
 .vara-purchase { border: 1px solid var(--vara-line); border-radius: var(--vara-radius-card); background: var(--vara-stage); }
 .vara-purchase button { min-block-size: 40px; }
 

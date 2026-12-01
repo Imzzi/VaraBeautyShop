@@ -469,7 +469,7 @@ export const PriceCalculatorPage: React.FC<PriceCalculatorPageProps> = ({
               <span>DIRECT SOURCING PRICE CALCULATOR</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-semibold text-vara-ink leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-vara-ink leading-tight">
               خرید مستقیم از سفورا، آمازون، لوک‌فنتستیک و ترندیول
             </h1>
 

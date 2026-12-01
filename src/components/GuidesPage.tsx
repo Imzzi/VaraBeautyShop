@@ -128,7 +128,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
             </span>
           </div>
 
-          <h1 className="text-xl sm:text-3xl font-bold text-vara-ink leading-snug">{activeGuide.title}</h1>
+          <h1 className="text-xl sm:text-3xl font-extrabold text-vara-ink leading-snug">{activeGuide.title}</h1>
           <p className="text-sm sm:text-base text-vara-muted-strong leading-8">{activeGuide.excerpt}</p>
 
           <div className="flex flex-wrap gap-2.5 pt-2">
@@ -256,7 +256,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
   return (
     <div className="vara-container py-8 sm:py-12 pb-24 space-y-8 font-vazir text-right" dir="rtl">
       <header className="bg-white border border-vara-line rounded-3xl p-6 sm:p-10 space-y-4 shadow-shop-card">
-        <h1 className="text-2xl sm:text-3xl font-bold text-vara-ink">مجله مراقبت پوست و راهنمای خرید اورجینال</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-vara-ink">مجله مراقبت پوست و راهنمای خرید اورجینال</h1>
         <p className="text-sm text-vara-muted-strong max-w-3xl leading-8">
           مجموعه راهنماهای کاربردی برای تشخیص اصالت محصولات خارجی، انتخاب روتین علمی بر اساس تیپ پوستی و نحوه سفارش مستقیم از سفورا دبی، آمازون امارات و ترندیول.
         </p>

@@ -139,10 +139,10 @@ export const Hero: React.FC<HeroProps> = ({
 
               {/* Balanced Persian Headline */}
               <div className="space-y-1.5">
-                <h1 id="vara-home-title" className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-vara-ink leading-[1.28]">
+                <h1 id="vara-home-title" className="text-3xl sm:text-4xl lg:text-5xl font-bold text-vara-ink leading-[1.28]">
                   {currentSlide.titlePart1}
                 </h1>
-                <div className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-vara-ink leading-[1.28]">
+                <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-vara-ink leading-[1.28]">
                   {currentSlide.titlePart2}
                 </div>
               </div>
