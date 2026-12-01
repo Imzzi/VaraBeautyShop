@@ -135,9 +135,9 @@ function readPublicCatalog(): CatalogSnapshot | undefined {
 }
 
 export async function fetchProductsFromDb(admin = false): Promise<Product[]> {
-  const response = await fetch(admin ? '/api/db/admin/products' : '/api/db/products', {
+  const response = await fetch(admin ? '/api/db/admin/products' : '/api/db/products?view=summary', {
     headers: admin ? getAdminAuthHeaders() : undefined,
-    cache: 'no-store',
+    cache: admin ? 'no-store' : 'default',
   });
   const data = await response.json().catch(() => null);
   if (!response.ok || !data?.success || !Array.isArray(data.products)) {

@@ -160,3 +160,52 @@ test('SSR SEO routes inject buyer-intent Persian metadata, JSON-LD, IRR currency
     server.close();
   }
 });
+
+test('vercel.json pins fra1 region and public products API supports compact summary + edge cache headers', async () => {
+  const vercelJson = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  assert.deepEqual(vercelJson.regions, ['fra1']);
+
+  const noStoreRule = vercelJson.headers?.find((h: any) =>
+    Array.isArray(h.headers) && h.headers.some((x: any) => x.key === 'Cache-Control' && x.value.includes('no-store'))
+  );
+  assert.ok(noStoreRule);
+  assert.ok(noStoreRule.source.includes('(?!db/products'));
+
+  const server = http.createServer(app);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const port = (server.address() as { port: number }).port;
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  try {
+    const [fullRes, summaryRes] = await Promise.all([
+      fetch(`${baseUrl}/api/db/products`),
+      fetch(`${baseUrl}/api/db/products?view=summary`),
+    ]);
+    assert.equal(fullRes.status, 200);
+    assert.equal(summaryRes.status, 200);
+    assert.ok((summaryRes.headers.get('cdn-cache-control') || '').includes('s-maxage=120'));
+    assert.ok((summaryRes.headers.get('cache-control') || '').includes('s-maxage=120'));
+
+    const fullText = await fullRes.text();
+    const summaryText = await summaryRes.text();
+    assert.ok(summaryText.length < fullText.length, 'Summary payload must be strictly smaller than full payload');
+
+    const fullJson = JSON.parse(fullText);
+    const summaryJson = JSON.parse(summaryText);
+    assert.equal(summaryJson.products.length, fullJson.products.length);
+    for (const p of summaryJson.products) {
+      assert.ok(Array.isArray(p.images) && p.images.length <= 2);
+      assert.ok(p.nameFa && p.id && typeof p.price === 'number');
+    }
+
+    const firstId = fullJson.products[0].id;
+    const singleRes = await fetch(`${baseUrl}/api/db/products/${encodeURIComponent(firstId)}`);
+    assert.equal(singleRes.status, 200);
+    assert.ok((singleRes.headers.get('cdn-cache-control') || '').includes('s-maxage=120'));
+    const singleJson = await singleRes.json();
+    assert.equal(singleJson.product.descriptionFa, fullJson.products[0].descriptionFa);
+  } finally {
+    server.close();
+  }
+});

@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
   "functions": {
     "api/schedules/sync-fx-rates.ts": {
       "experimentalTriggers": [
@@ -56,7 +57,12 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive, nosnippet"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/api/((?!db/products(?:/|$)).*)",
+      "headers": [
         {
           "key": "Cache-Control",
           "value": "no-store, max-age=0"

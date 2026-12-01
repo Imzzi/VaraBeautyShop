@@ -313,11 +313,55 @@ function sendJsonCompressed(req: express.Request, res: express.Response, payload
   return res.json(payload);
 }
 
+function summarizeProductForCatalog(product: Product): Product {
+  const shortDesc = String(product.descriptionFa || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 180);
+
+  return {
+    id: product.id,
+    nameFa: product.nameFa,
+    nameEn: product.nameEn,
+    brand: product.brand,
+    productType: product.productType,
+    category: product.category,
+    skinTypes: product.skinTypes || [],
+    concerns: product.concerns || [],
+    ...(product.routines ? { routines: product.routines } : {}),
+    ...(product.routineStep ? { routineStep: product.routineStep } : {}),
+    ...(product.ingredientTags ? { ingredientTags: product.ingredientTags } : {}),
+    descriptionFa: shortDesc,
+    descriptionEn: '',
+    price: product.price,
+    ...(product.originalPrice !== undefined ? { originalPrice: product.originalPrice } : {}),
+    rating: product.rating,
+    reviewCount: product.reviewCount,
+    images: Array.isArray(product.images) ? product.images.slice(0, 2) : [],
+    sizes: product.sizes || [],
+    ...(product.variants ? { variants: product.variants } : {}),
+    keyIngredients: (product.keyIngredients || []).map((k) => ({
+      nameFa: k.nameFa,
+      nameEn: k.nameEn,
+      description: '',
+    })),
+    usageRoutine: { morning: '', night: '' },
+    badges: product.badges || [],
+    ...(product.isBestSeller !== undefined ? { isBestSeller: product.isBestSeller } : {}),
+    ...(product.isNew !== undefined ? { isNew: product.isNew } : {}),
+    inStock: product.inStock,
+    stockCount: product.stockCount,
+  };
+}
+
 // GET all products (Public catalog)
 dbRouter.get('/products', async (req, res) => {
   try {
-    const products = await ProductsDb.getAllCached();
-    res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=30');
+    const rawProducts = await ProductsDb.getAllCached();
+    const isSummary = req.query.view === 'summary';
+    const products = isSummary ? rawProducts.map(summarizeProductForCatalog) : rawProducts;
+    res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=120, stale-while-revalidate=600');
+    res.setHeader('CDN-Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
     return sendJsonCompressed(req, res, { success: true, products });
   } catch {
     res.setHeader('Cache-Control', 'no-store');
@@ -326,12 +370,21 @@ dbRouter.get('/products', async (req, res) => {
 });
 
 dbRouter.get('/products/:id', async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(req.params.id)) return productNotFound(res);
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(req.params.id)) {
+    res.setHeader('Cache-Control', 'no-store');
+    return productNotFound(res);
+  }
   try {
     const product = await ProductsDb.getById(req.params.id);
-    return product ? res.json({ success: true, product }) : productNotFound(res);
+    if (!product) {
+      res.setHeader('Cache-Control', 'no-store');
+      return productNotFound(res);
+    }
+    res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=120, stale-while-revalidate=600');
+    res.setHeader('CDN-Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
+    return sendJsonCompressed(req, res, { success: true, product });
   } catch {
+    res.setHeader('Cache-Control', 'no-store');
     return res.status(503).json({ success: false, error: 'دریافت محصول موقتاً در دسترس نیست.' });
   }
 });

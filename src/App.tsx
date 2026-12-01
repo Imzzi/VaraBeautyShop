@@ -1,6 +1,6 @@
 import { CatalogNotice } from './components/CatalogNotice';
 import { Modal } from './components/Modal';
-import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useMemo, useRef, Suspense, lazy } from 'react';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { MessageSquareHeart } from 'lucide-react';
 import { Header } from './components/Header';
@@ -257,9 +257,15 @@ export default function App() {
 
   const [shopFilterPreset, setShopFilterPreset] = useState<ShopFilterPreset | null>(initialShopFilter);
   const [productRouteId, setProductRouteId] = useState(getProductRouteId);
+  const fullProductsCacheRef = useRef<Map<string, Product>>(new Map());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(() => {
     const routeId = getProductRouteId();
-    return readSsrInitialProduct(routeId) ?? defaultProducts.find((product) => product.id === routeId) ?? null;
+    const ssrProduct = readSsrInitialProduct(routeId);
+    if (ssrProduct) {
+      fullProductsCacheRef.current.set(ssrProduct.id, ssrProduct);
+      return ssrProduct;
+    }
+    return defaultProducts.find((product) => product.id === routeId) ?? null;
   });
   const [productLoadError, setProductLoadError] = useState('');
   const [productRetry, setProductRetry] = useState(0);
@@ -298,7 +304,7 @@ export default function App() {
         const id = getProductRouteId();
         loadProductDetailPage().catch(() => {});
         setProductRouteId(id);
-        setSelectedProduct(productsList.find((product) => product.id === id) ?? null);
+        setSelectedProduct(fullProductsCacheRef.current.get(id) ?? productsList.find((product) => product.id === id) ?? null);
         setProductLoadError('');
         setActiveSection('product-detail');
       } else if (path === CHECKOUT_PAYMENT_PATH || path === '/shop' || hash === '#/shop' || hash === '#shop') {
@@ -319,13 +325,21 @@ export default function App() {
     };
   }, [productsList]);
 
-  // A CMS-only deep link can start its scoped lookup alongside the route import.
+  // Hydrate full product details on-demand (supports compact summary catalog + SSR deep links)
   useEffect(() => {
-    if (activeSection !== 'product-detail' || selectedProduct) return;
+    if (activeSection !== 'product-detail') return;
     if (!productRouteId) {
       setProductLoadError('محصول یافت نشد.');
       return;
     }
+    const cachedFull = fullProductsCacheRef.current.get(productRouteId);
+    if (cachedFull) {
+      setSelectedProduct(cachedFull);
+      return;
+    }
+    const hasLocalFallback =
+      selectedProduct?.id === productRouteId ||
+      productsList.some((p) => p.id === productRouteId);
     loadProductDetailPage().catch(() => {});
     const controller = new AbortController();
     fetch(`/api/db/products/${encodeURIComponent(productRouteId)}`, { signal: controller.signal })
@@ -334,16 +348,22 @@ export default function App() {
         if (!response.ok) throw new Error('دریافت محصول موقتاً در دسترس نیست.');
         const { product } = await response.json();
         if (product?.id !== productRouteId) throw new Error('دریافت محصول موقتاً در دسترس نیست.');
-        if (!controller.signal.aborted) setSelectedProduct((current) => current ?? product);
+        fullProductsCacheRef.current.set(product.id, product);
+        if (!controller.signal.aborted) {
+          setSelectedProduct(product);
+          setProductLoadError('');
+        }
       })
       .catch((error) => {
-        if (!controller.signal.aborted) setProductLoadError(error instanceof Error ? error.message : 'دریافت محصول ناموفق بود.');
+        if (!controller.signal.aborted && !hasLocalFallback) {
+          setProductLoadError(error instanceof Error ? error.message : 'دریافت محصول ناموفق بود.');
+        }
       });
     return () => controller.abort();
-  }, [activeSection, productRouteId, productRetry, selectedProduct]);
+  }, [activeSection, productRouteId, productRetry]);
 
   useEffect(() => {
-    if (activeSection !== 'product-detail') return;
+    if (activeSection !== 'product-detail' || fullProductsCacheRef.current.has(productRouteId)) return;
     const product = productsList.find((item) => item.id === productRouteId);
     if (product && catalog.status === 'current') setSelectedProduct(product);
   }, [activeSection, productRouteId, productsList, catalog.status]);
@@ -646,7 +666,7 @@ export default function App() {
   // Product Navigation
   const handleViewProductDetails = (product: Product) => {
     loadProductDetailPage().catch(() => {});
-    setSelectedProduct(product);
+    setSelectedProduct(fullProductsCacheRef.current.get(product.id) ?? product);
     setProductRouteId(product.id);
     setProductLoadError('');
     setActiveSection('product-detail');
