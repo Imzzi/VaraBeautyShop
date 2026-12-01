@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"],
+  "regions": ["dxb1"],
   "functions": {
     "api/schedules/sync-fx-rates.ts": {
       "experimentalTriggers": [

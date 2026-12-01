@@ -161,9 +161,10 @@ test('SSR SEO routes inject buyer-intent Persian metadata, JSON-LD, IRR currency
   }
 });
 
-test('vercel.json pins fra1 region and public products API supports compact summary + edge cache headers', async () => {
+test('vercel.json pins Middle East/EU single region and public products API supports compact summary + edge cache headers', async () => {
   const vercelJson = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-  assert.deepEqual(vercelJson.regions, ['fra1']);
+  assert.equal(Array.isArray(vercelJson.regions) && vercelJson.regions.length, 1);
+  assert.ok(['fra1', 'dxb1'].includes(vercelJson.regions[0]));
 
   const noStoreRule = vercelJson.headers?.find((h: any) =>
     Array.isArray(h.headers) && h.headers.some((x: any) => x.key === 'Cache-Control' && x.value.includes('no-store'))
