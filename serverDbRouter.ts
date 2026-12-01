@@ -1,5 +1,6 @@
 import express from 'express';
 import crypto from 'crypto';
+import zlib from 'zlib';
 import { issueChallenge, useChallenge } from './serverChallenges';
 import { OAuth2Client } from 'google-auth-library';
 import { GOOGLE_CLIENT_ID } from './src/utils/googleAuth';
@@ -300,12 +301,24 @@ dbRouter.get('/events', (req, res) => {
 // PRODUCTS ENDPOINTS
 // -------------------------------------------------------------
 
+function sendJsonCompressed(req: express.Request, res: express.Response, payload: unknown) {
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  if (acceptEncoding.includes('gzip')) {
+    const gz = zlib.gzipSync(Buffer.from(JSON.stringify(payload)));
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Vary', 'Accept-Encoding');
+    return res.send(gz);
+  }
+  return res.json(payload);
+}
+
 // GET all products (Public catalog)
-dbRouter.get('/products', async (_req, res) => {
+dbRouter.get('/products', async (req, res) => {
   try {
     const products = await ProductsDb.getAllCached();
     res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=30');
-    return res.json({ success: true, products });
+    return sendJsonCompressed(req, res, { success: true, products });
   } catch {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(503).json({ success: false, error: 'فهرست محصولات موقتاً در دسترس نیست.' });
@@ -323,10 +336,10 @@ dbRouter.get('/products/:id', async (req, res) => {
   }
 });
 
-dbRouter.get('/admin/products', requireAdminAuth, async (_req, res) => {
+dbRouter.get('/admin/products', requireAdminAuth, async (req, res) => {
   res.setHeader('Cache-Control', 'private, no-store');
   try {
-    return res.json({ success: true, products: await ProductsDb.getAllFresh() });
+    return sendJsonCompressed(req, res, { success: true, products: await ProductsDb.getAllFresh() });
   } catch {
     return res.status(503).json({ success: false, error: 'دریافت محصولات موقتاً در دسترس نیست.' });
   }

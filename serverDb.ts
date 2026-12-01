@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { PRODUCTS as initialProducts } from './src/data/products';
 import { IMPORTED_SKINCARE_PRODUCTS } from './src/data/importedSkincareCatalog';
 import { IMPORTED_MAKEUP_HAIR_PRODUCTS } from './src/data/importedMakeupHairCatalog';
+import { IMPORTED_PORI_V2_PRODUCTS } from './src/data/importedPoriCatalogV2';
 import { BRANDS_DATA } from './src/data/brands';
 import { Product, Order, UserProfile, OrderStatus, OrderStats } from './src/types';
 
@@ -527,11 +528,12 @@ export function generateSalt(length = 16): string {
 // -------------------------------------------------------------
 let isInitialized = false;
 let initPromise: Promise<void> | null = null;
-const schemaVersion = '3';
+const schemaVersion = '4';
 const schemaVersionKey = '__vara_schema_version';
 const skincareImportKey = '__vara_pori_skincare_import_v1';
 const biodermaPriceFixKey = '__vara_bioderma_price_fix_v1';
 const makeupHairImportKey = '__vara_pori_makeup_hair_import_v1';
+const poriV2ImportKey = '__vara_pori_69brands_import_v1';
 const schemaVersionQuery = { sql: 'SELECT value FROM settings WHERE key = ?', args: [schemaVersionKey] };
 
 async function mergeMissingBrands(tx: Transaction): Promise<void> {
@@ -562,10 +564,14 @@ async function mergeMissingBrands(tx: Transaction): Promise<void> {
 
 async function batchInsertCatalogIfMissing(tx: Transaction, products: Product[]): Promise<void> {
   if (!products.length) return;
-  await tx.batch(products.map((product) => ({
-    sql: `${productInsert} ON CONFLICT(id) DO NOTHING`,
-    args: [product.id, ...productFields(product)],
-  })));
+  const CHUNK_SIZE = 50;
+  for (let i = 0; i < products.length; i += CHUNK_SIZE) {
+    const chunk = products.slice(i, i + CHUNK_SIZE);
+    await tx.batch(chunk.map((product) => ({
+      sql: `${productInsert} ON CONFLICT(id) DO NOTHING`,
+      args: [product.id, ...productFields(product)],
+    })));
+  }
 }
 
 export async function ensureDbInitialized(): Promise<void> {
@@ -794,6 +800,19 @@ export async function ensureDbInitialized(): Promise<void> {
             await tx.execute({
               sql: 'INSERT INTO settings (key, value, updatedAt) VALUES (?, ?, ?) ON CONFLICT(key) DO NOTHING',
               args: [makeupHairImportKey, '1', new Date().toISOString()],
+            });
+          }
+
+          const poriV2Imported = await tx.execute({
+            sql: 'SELECT value FROM settings WHERE key = ?',
+            args: [poriV2ImportKey],
+          });
+          if (!poriV2Imported.rows.length) {
+            await batchInsertCatalogIfMissing(tx, IMPORTED_PORI_V2_PRODUCTS);
+            await mergeMissingBrands(tx);
+            await tx.execute({
+              sql: 'INSERT INTO settings (key, value, updatedAt) VALUES (?, ?, ?) ON CONFLICT(key) DO NOTHING',
+              args: [poriV2ImportKey, '1', new Date().toISOString()],
             });
           }
 

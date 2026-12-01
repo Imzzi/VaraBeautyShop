@@ -8,253 +8,517 @@
 -->
   <url>
     <loc>https://varabeauty.ir/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/calculator</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/guides</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/contact</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/return-policy</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/terms</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?department=skincare</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?department=body</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?department=lip</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?department=hair</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=cleanser</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=anti-aging</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=hydration</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=sensitive-skin</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=acne-blemishes</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=sunscreen</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=brightening</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?category=hair-body</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?category=makeup</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Abib</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Arencia</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Augustinus%20Bader</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Anua</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Av%C3%A8ne</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=SK-II</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=SKIN1004</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=SkinCeuticals</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=AXIS-Y</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Elemis</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Embryolisse</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Origins</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Eucerin</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=ACM</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Isntree</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=ISDIN</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Illiyoon</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Innisfree</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=APLB</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Bath%20%26%20Body%20Works</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Brighten%20Bloom</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Biodance</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Bioderma</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Bio-Oil</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Beauty%20of%20Joseon</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Paula%E2%80%99s%20Choice</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=PanOxyl</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Purito</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Peter%20Thomas%20Roth</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://varabeauty.ir/shop?brand=Pixi</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://varabeauty.ir/shop?brand=Tatcha</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Torriden</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=TOCOBO</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Jumiso</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Johnson%E2%80%99s</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Dove</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Drunk%20Elephant</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Dermalogica</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Ducray</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Dr.%20Althea</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Dr.%20Jart%2B</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Dr.%20Melaxin</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=The%20INKEY%20List</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=The%20Ordinary</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Differin</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Round%20Lab</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Rovectin</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=SOME%20BY%20MI</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Sunday%20Riley</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Sebamed</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=CeraVe</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Celimax</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Centellian24</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Simple</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Cetaphil</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Shiseido</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=SHEGLAM</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=SUNGBOON%20EDITOR</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Dinsee</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/shop?brand=Caudalie</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/guides/sephora-dubai-shopping-guide</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/guides/the-ordinary-authenticity-batch-code</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/guides/oily-acne-prone-skincare-routine</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/guides/korean-vs-european-sunscreen-guide</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://varabeauty.ir/guides/dehydrated-dry-skin-barrier-repair</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://varabeauty.ir/product/product-1</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -275,7 +539,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-2</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -296,7 +560,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-3</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -317,7 +581,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-4</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -338,7 +602,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-5</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -359,7 +623,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-6</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -380,7 +644,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-7</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -401,7 +665,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-8</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -422,7 +686,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-9</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -443,7 +707,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-10</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -459,7 +723,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-11</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -480,7 +744,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-12</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -501,7 +765,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-13</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -522,7 +786,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-14</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>
@@ -538,7 +802,7 @@
   </url>
   <url>
     <loc>https://varabeauty.ir/product/product-15</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image>

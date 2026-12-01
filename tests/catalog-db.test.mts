@@ -64,6 +64,7 @@ test('v1/v2 catalog upgrades safely with Bioderma price fix and imported skincar
   const client = createClient({ url: `file:${join(directory, 'migrate.db')}` });
   const { IMPORTED_SKINCARE_PRODUCTS } = await import('../src/data/importedSkincareCatalog.ts');
   const { IMPORTED_MAKEUP_HAIR_PRODUCTS } = await import('../src/data/importedMakeupHairCatalog.ts');
+  const { IMPORTED_PORI_V2_PRODUCTS } = await import('../src/data/importedPoriCatalogV2.ts');
 
   await client.batch([
     `CREATE TABLE products (
@@ -188,8 +189,18 @@ test('v1/v2 catalog upgrades safely with Bioderma price fix and imported skincar
   const { ProductsDb, SettingsDb } = await import(new URL('../serverDb.ts?v1-upgrade', import.meta.url).href);
 
   const allProducts = await ProductsDb.getAllFresh();
-  const expectedTotal = 3 + IMPORTED_SKINCARE_PRODUCTS.length + IMPORTED_MAKEUP_HAIR_PRODUCTS.length;
+  const expectedTotal =
+    3 +
+    IMPORTED_SKINCARE_PRODUCTS.length +
+    IMPORTED_MAKEUP_HAIR_PRODUCTS.length +
+    IMPORTED_PORI_V2_PRODUCTS.length;
   assert.equal(allProducts.length, expectedTotal);
+
+  const sampleV2 = allProducts.find((p) => p.id === IMPORTED_PORI_V2_PRODUCTS[0].id);
+  assert.ok(sampleV2);
+  assert.equal(sampleV2.stockCount, 10);
+  assert.equal(sampleV2.inStock, true);
+  assert.equal(sampleV2.variants?.[0]?.stockCount, 10);
 
   const preserved = allProducts.find((p) => p.id === existingCustomProduct.id);
   assert.equal(preserved?.nameFa, existingCustomProduct.nameFa);
